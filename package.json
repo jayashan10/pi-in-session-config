@@ -1,0 +1,30 @@
+{
+  "name": "pi-in-session-config",
+  "version": "0.1.0",
+  "description": "In-session resource manager for pi — toggle extensions, skills, prompts, and themes without leaving the current session.",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-extension",
+    "terminal-ui"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jayashan10/pi-in-session-config.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jayashan10/pi-in-session-config/issues"
+  },
+  "homepage": "https://github.com/jayashan10/pi-in-session-config#readme",
+  "peerDependencies": {
+    "@mariozechner/pi-coding-agent": "*",
+    "@mariozechner/pi-tui": "*"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions"
+    ]
+  }
+}
