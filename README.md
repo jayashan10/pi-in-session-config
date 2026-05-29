@@ -1,6 +1,6 @@
 # pi-in-session-config
 
-An in-session resource manager for [pi](https://github.com/badlogic/pi-mono) that lets you enable and disable **extensions, skills, prompts, and themes** without leaving your current session.
+An in-session resource manager for [pi](https://github.com/badlogic/pi-mono) that lets you enable and disable **extensions, MCP servers, skills, prompts, and themes** without leaving your current session.
 
 It is basically `pi config`, but available from inside pi.
 
@@ -10,7 +10,8 @@ It is basically `pi config`, but available from inside pi.
 - Browse package, user, and project resources
 - Search resources by name or path
 - Toggle resources with the keyboard
-- Save changes directly to `settings.json`
+- Save changes directly to `settings.json` and `mcp.json`
+- Enable or disable individual MCP servers without disabling the whole MCP adapter
 - Reload the current session immediately with `Ctrl+R`
 
 ## Commands
@@ -62,6 +63,7 @@ This extension uses pi's public extension APIs plus the package/settings manager
 - This is intended for **interactive sessions**.
 - It does not install or remove packages; it manages which discovered resources are active.
 - Resource changes are written to the appropriate user/project settings scope based on the selected item.
+- MCP toggles are stored by moving server definitions between `mcpServers` and `disabledMcpServers` in direct Pi/shared MCP config files, so they can be re-enabled later.
 
 ## License
 
