@@ -727,13 +727,13 @@ class ResourceList implements Component, Focusable {
     else this.settingsManager.setPackages(packages);
   }
 
-  private getTopLevelBaseDir(scope: "user" | "project"): string {
-    return scope === "project" ? join(this.cwd, CONFIG_DIR_NAME) : this.agentDir;
-  }
-
   private getResourcePattern(item: ResourceItem): string {
-    const baseDir = this.getTopLevelBaseDir(item.metadata.scope as "user" | "project");
-    return relative(baseDir, item.path);
+    // Pi's override matcher (package-manager.ts matchesAnyExactPattern) compares
+    // `-`/`+` patterns as literal strings against absolute resource paths or paths
+    // relative to each resource's own discovery root (~/.pi/agent, ~/.agents,
+    // .pi/, .agents/). Relative-from-agent-dir paths never match resources
+    // discovered from ~/.agents, so always emit the absolute path.
+    return item.path;
   }
 
   private getPackageResourcePattern(item: ResourceItem): string {
